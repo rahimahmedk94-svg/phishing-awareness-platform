@@ -4,6 +4,9 @@ An interactive, secure web application that teaches people to recognise phishing
 
 Built for the **Internlytic Technologies Cyber Security & Secure Coding Internship — Track #05 (Phase 3, Batch 03)**.
 
+🌐 **Live Demo:** [https://rahim9070.pythonanywhere.com](https://rahim9070.pythonanywhere.com)  
+📂 **Repository:** [github.com/rahimahmedk94-svg/phishing-awareness-platform](https://github.com/rahimahmedk94-svg/phishing-awareness-platform)
+
 > All scenarios use **fictional** organisations, people and domains. The platform never sends email, never collects real credentials and never visits the links users submit.
 
 ---
@@ -75,7 +78,7 @@ phishing-awareness-platform/
 Requires **Python 3.10 or newer**.
 
 ```bash
-git clone https://github.com/<your-username>/phishing-awareness-platform.git
+git clone https://github.com/rahimahmedk94-svg/phishing-awareness-platform.git
 cd phishing-awareness-platform
 python -m venv .venv
 # Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
@@ -120,7 +123,11 @@ python -m playwright install chromium
 python scripts/browser_check.py http://127.0.0.1:5000
 ```
 
-## Deployment (Render — free tier)
+## Deployment
+
+**Live deployment:** [https://rahim9070.pythonanywhere.com](https://rahim9070.pythonanywhere.com) — hosted on **PythonAnywhere** (free tier) with HTTPS enforced, `APP_ENV=production` and a secret `SECRET_KEY` set in the WSGI configuration.
+
+### Alternative: Render (free tier)
 
 1. Push this repository to GitHub.
 2. On [render.com](https://render.com) choose **New → Blueprint** and select the repository. `render.yaml` configures the build, start command, health check (`/healthz`), `APP_ENV=production` and a generated `SECRET_KEY`.
