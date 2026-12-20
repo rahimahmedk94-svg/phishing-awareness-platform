@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Learning Resources{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="eyebrow">Learn</p>
+  <h1>Cybersecurity Learning Resources</h1>
+  <p class="lead">A practical reference for recognising phishing and social engineering.</p>
+</div>
+
+<section class="resource-grid">
+  <article class="card">
+    <h2>The 5-second email check</h2>
+    <ol class="steps">
+      <li><strong>Sender:</strong> read the real address, not just the display name. Is the domain exactly right?</li>
+      <li><strong>Expectation:</strong> were you expecting this message? Does it match something you did?</li>
+      <li><strong>Pressure:</strong> deadlines, threats, secrecy or prizes are manipulation tactics.</li>
+      <li><strong>Request:</strong> passwords, codes, payments, gift cards or “enable content” = stop.</li>
+      <li><strong>Links &amp; files:</strong> hover (don't click) to see the real destination; distrust unexpected attachments.</li>
+    </ol>
+  </article>
+
+  <article class="card">
+    <h2>URL red flags</h2>
+    <ul class="flag-list">
+      <li><strong>Look-alike domains:</strong> paypa1.com, rnicrosoft.com, amaz0n.com.</li>
+      <li><strong>Brand as subdomain:</strong> paypal.com.secure-login.xyz — the real domain is the part just before the ending (.xyz).</li>
+      <li><strong>IP addresses</strong> instead of names: http://203.0.113.50/login.</li>
+      <li><strong>The @ trick:</strong> https://bank.com@evil.example goes to evil.example.</li>
+      <li><strong>Shorteners</strong> (bit.ly, tinyurl) hide the destination.</li>
+      <li><strong>HTTP</strong> on a login page. Remember: HTTPS only means “encrypted”, not “trustworthy”.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Email header basics</h2>
+    <dl class="glossary">
+      <dt>From</dt><dd>The sender shown to you. Easy to fake on its own.</dd>
+      <dt>Reply-To</dt><dd>Where replies go. A different domain from From is a warning sign.</dd>
+      <dt>Return-Path</dt><dd>Where bounces go (the “envelope sender”). Often differs for newsletters.</dd>
+      <dt>Received</dt><dd>One line per server the message passed through, newest at the top.</dd>
+      <dt>SPF</dt><dd>Checks the sending server is allowed to send for the envelope domain.</dd>
+      <dt>DKIM</dt><dd>A digital signature proving the message wasn't altered and which domain signed it.</dd>
+      <dt>DMARC</dt><dd>Ties SPF/DKIM to the visible From domain and tells receivers what to do on failure.</dd>
+    </dl>
+  </article>
+
+  <article class="card">
+    <h2>Social engineering tactics</h2>
+    <ul class="flag-list">
+      <li><strong>Authority:</strong> pretending to be a CEO, IT, bank or government.</li>
+      <li><strong>Urgency:</strong> “within 24 hours”, “final notice”, “account locked”.</li>
+      <li><strong>Fear &amp; greed:</strong> suspensions, fines, refunds, prizes.</li>
+      <li><strong>Secrecy:</strong> “keep this confidential”, “don't call me”.</li>
+      <li><strong>Pretexting:</strong> a believable story to justify an unusual request.</li>
+      <li><strong>Channels:</strong> email, SMS (smishing), voice calls (vishing), QR codes (quishing).</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>If you clicked or replied</h2>
+    <ol class="steps">
+      <li>Don't panic — act quickly.</li>
+      <li>Change the affected password from the official site/app, and anywhere you reused it.</li>
+      <li>Turn on multi-factor authentication (MFA).</li>
+      <li>Report it to your IT/security team or the organisation impersonated.</li>
+      <li>If you shared bank details, call your bank using the number on your card.</li>
+    </ol>
+  </article>
+
+  <article class="card">
+    <h2>Further reading</h2>
+    <p class="muted">Copy these addresses into your browser (links in this training platform are intentionally not clickable):</p>
+    <ul class="ref-list">
+      <li>OWASP Top 10 — <code>owasp.org/Top10</code></li>
+      <li>OWASP Cheat Sheet Series — <code>cheatsheetseries.owasp.org</code></li>
+      <li>CISA: Avoiding social engineering &amp; phishing — <code>cisa.gov/secure-our-world</code></li>
+      <li>UK NCSC phishing guidance — <code>ncsc.gov.uk/guidance/phishing</code></li>
+      <li>Anti-Phishing Working Group — <code>apwg.org</code></li>
+    </ul>
+  </article>
+</section>
+{% endblock %}

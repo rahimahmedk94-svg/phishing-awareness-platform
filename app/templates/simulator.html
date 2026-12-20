@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Phishing Simulator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="eyebrow">Interactive training</p>
+  <h1>Phishing Simulator</h1>
+  <p class="lead">Read each message carefully and decide: legitimate or phishing? Links are shown as text only and are never clickable.</p>
+</div>
+
+<section id="start-panel" class="card start-panel" hidden>
+  <h2>Ready to test your instincts?</h2>
+  <p>You'll see 10 messages — a mix of genuine and malicious. Each correct answer earns 10 points.</p>
+  <form id="start-form" class="inline-form" novalidate>
+    <label for="display-name">Display name <span class="muted">(optional)</span></label>
+    <div class="input-row">
+      <input id="display-name" name="display_name" type="text" maxlength="30" autocomplete="nickname"
+             pattern="[A-Za-z0-9 _.\-]{1,30}" placeholder="e.g. Ayesha">
+      <button class="btn btn-primary" type="submit">Start simulation</button>
+    </div>
+    <p class="field-hint">Letters, numbers, spaces, dots, dashes and underscores only.</p>
+    <p class="form-error" id="start-error" role="alert" hidden></p>
+  </form>
+</section>
+
+<section id="quiz-panel" hidden>
+  <div class="quiz-status card">
+    <div class="quiz-status-row">
+      <span id="q-counter" class="pill">Scenario 1 of 10</span>
+      <span class="score-chip">Score: <strong id="q-points">0</strong> pts</span>
+      <span class="score-chip">Correct: <strong id="q-correct">0</strong></span>
+      <span class="score-chip">Incorrect: <strong id="q-incorrect">0</strong></span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="q-progress">
+      <div class="progress-bar" id="q-progress-bar"></div>
+    </div>
+  </div>
+
+  <article class="message card" id="message" aria-labelledby="msg-subject">
+    <header class="message-head">
+      <span class="channel-tag" id="msg-channel">Email</span>
+      <span class="muted" id="msg-topic"></span>
+    </header>
+    <dl class="message-meta">
+      <div class="meta-row" data-part="sender"><dt>From</dt><dd><span id="msg-sender-name"></span> <span class="addr" id="msg-sender-email"></span></dd></div>
+      <div class="meta-row" data-part="reply_to" id="row-reply-to"><dt>Reply-To</dt><dd class="addr" id="msg-reply-to"></dd></div>
+      <div class="meta-row"><dt>To</dt><dd id="msg-to"></dd></div>
+      <div class="meta-row" data-part="subject"><dt>Subject</dt><dd id="msg-subject"></dd></div>
+      <div class="meta-row"><dt>Date</dt><dd id="msg-date"></dd></div>
+    </dl>
+    <div class="message-body" data-part="body" id="msg-body"></div>
+    <div class="message-links" data-part="link" id="msg-links"></div>
+    <div class="message-attachments" data-part="attachment" id="msg-attachments"></div>
+  </article>
+
+  <div class="answer-bar" id="answer-bar">
+    <button class="btn btn-safe" type="button" data-choice="legitimate">✔ Legitimate</button>
+    <button class="btn btn-danger" type="button" data-choice="phishing">⚠ Phishing</button>
+  </div>
+  <p class="form-error" id="answer-error" role="alert" hidden></p>
+
+  <section class="feedback card" id="feedback" hidden aria-live="polite" tabindex="-1">
+    <h2 id="fb-title"></h2>
+    <p id="fb-verdict" class="fb-verdict"></p>
+    <p id="fb-explanation"></p>
+    <h3 id="fb-list-title"></h3>
+    <ul id="fb-list" class="flag-list"></ul>
+    <div class="feedback-actions">
+      <button class="btn btn-primary" type="button" id="next-btn">Next scenario →</button>
+    </div>
+  </section>
+</section>
+
+<section id="done-panel" class="card" hidden>
+  <h2>All scenarios answered!</h2>
+  <p>Finish the attempt to see your full performance summary and recommendations.</p>
+  <button class="btn btn-primary" type="button" id="finish-btn">See my results</button>
+  <p class="form-error" id="finish-error" role="alert" hidden></p>
+</section>
+
+<div id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Loading scenarios…</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/simulator.js') }}"></script>{% endblock %}

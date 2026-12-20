@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="eyebrow">Your training</p>
+  <h1>Dashboard</h1>
+  <p class="lead">Your progress is stored against an anonymous session in this browser — no account or personal data required.</p>
+</div>
+
+<section class="stat-grid" aria-label="Current progress">
+  <div class="card stat"><span class="stat-label">Latest score</span><span class="stat-value" id="stat-score">—</span></div>
+  <div class="card stat"><span class="stat-label">Accuracy</span><span class="stat-value" id="stat-accuracy">—</span></div>
+  <div class="card stat"><span class="stat-label">Rating</span><span class="stat-value" id="stat-rating">—</span></div>
+  <div class="card stat"><span class="stat-label">Attempts</span><span class="stat-value" id="stat-attempts">0</span></div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Current attempt</h2>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('main.simulator') }}" id="continue-btn">Open simulator</a>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dash-progress">
+    <div class="progress-bar" id="dash-progress-bar"></div>
+  </div>
+  <p class="muted" id="dash-progress-text">No attempt in progress.</p>
+</section>
+
+<section class="card">
+  <h2>Attempt history</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Started (UTC)</th><th scope="col">Status</th><th scope="col">Correct</th><th scope="col">Score</th></tr></thead>
+      <tbody id="history-body"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="quick-links">
+  <a class="card quick" href="{{ url_for('main.url') }}"><strong>URL Analyzer</strong><span>Check a suspicious link</span></a>
+  <a class="card quick" href="{{ url_for('main.headers') }}"><strong>Header Analyzer</strong><span>Inspect email headers</span></a>
+  <a class="card quick" href="{{ url_for('main.resources') }}"><strong>Learning resources</strong><span>Red flags cheat-sheet</span></a>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

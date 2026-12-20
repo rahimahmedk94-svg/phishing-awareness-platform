@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "name": "Simulator rejects XSS display name in browser",
+      "passed": true
+    },
+    {
+      "name": "Links in scenarios are not clickable anchors",
+      "passed": true
+    },
+    {
+      "name": "Feedback shows red flags",
+      "passed": true
+    },
+    {
+      "name": "Message parts highlighted",
+      "passed": true
+    },
+    {
+      "name": "Results show 80% after 8/10 correct",
+      "passed": true
+    },
+    {
+      "name": "Results category is Good",
+      "passed": true
+    },
+    {
+      "name": "Two missed scenarios listed",
+      "passed": true
+    },
+    {
+      "name": "Dashboard shows attempt history",
+      "passed": true
+    },
+    {
+      "name": "URL analyzer: brand-in-subdomain is High",
+      "passed": true
+    },
+    {
+      "name": "XSS payload in URL shown as text, not executed",
+      "passed": true
+    },
+    {
+      "name": "Server rejected malformed URL with 400",
+      "passed": true
+    },
+    {
+      "name": "Malformed URL shows friendly error",
+      "passed": true
+    },
+    {
+      "name": "Header analyzer flags phishing sample High",
+      "passed": true
+    },
+    {
+      "name": "SPF/DKIM/DMARC cards rendered",
+      "passed": true
+    },
+    {
+      "name": "XSS in headers rendered as text, not executed",
+      "passed": true
+    },
+    {
+      "name": "CSP blocks injected inline <script>",
+      "passed": true
+    },
+    {
+      "name": "CSP violation was reported for the injected script",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow on mobile",
+      "passed": true
+    },
+    {
+      "name": "No console errors / CSP violations during normal use",
+      "passed": true
+    },
+    {
+      "name": "No JavaScript dialogs (XSS) were triggered",
+      "passed": true
+    }
+  ]
+}

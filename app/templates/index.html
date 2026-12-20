@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Security awareness training</p>
+    <h1>Learn to spot phishing <span class="accent">before it spots you.</span></h1>
+    <p class="lead">Over 90% of successful cyber attacks start with a human being tricked. Practise on realistic, safe simulations, inspect suspicious links and decode email headers — all in one place.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('main.simulator') }}">Start the simulator</a>
+      <a class="btn btn-ghost" href="{{ url_for('main.url') }}">Analyze a URL</a>
+    </div>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <div class="mock-mail">
+      <div class="mock-row"><span class="mock-label">From</span><span class="mock-flag">security@paypa1-support.co</span></div>
+      <div class="mock-row"><span class="mock-label">Subject</span><span>Your account will be suspended in 24h</span></div>
+      <div class="mock-body">Verify your identity now to avoid losing access…</div>
+      <div class="mock-link">http://paypal.com.verify-id.xyz/login</div>
+      <div class="mock-stamp">PHISHING</div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-grid" aria-label="Platform features">
+  <a class="card feature" href="{{ url_for('main.simulator') }}">
+    <span class="feature-icon icon-mail" aria-hidden="true"></span>
+    <h2>Phishing Simulator</h2>
+    <p>10 realistic email and SMS scenarios. Decide if each is legitimate or phishing and get instant, explained feedback.</p>
+  </a>
+  <a class="card feature" href="{{ url_for('main.url') }}">
+    <span class="feature-icon icon-link" aria-hidden="true"></span>
+    <h2>URL Analyzer</h2>
+    <p>Paste any link for an offline check of look-alike domains, IP hosts, shorteners, hidden redirects and more.</p>
+  </a>
+  <a class="card feature" href="{{ url_for('main.headers') }}">
+    <span class="feature-icon icon-header" aria-hidden="true"></span>
+    <h2>Header Analyzer</h2>
+    <p>Decode From, Reply-To, Return-Path, Received, SPF, DKIM and DMARC in plain language.</p>
+  </a>
+  <a class="card feature" href="{{ url_for('main.dashboard') }}">
+    <span class="feature-icon icon-chart" aria-hidden="true"></span>
+    <h2>Score &amp; Progress</h2>
+    <p>Track points, accuracy and progress, then get personalised recommendations based on your mistakes.</p>
+  </a>
+</section>
+
+<section class="card callout">
+  <h2>Built securely, by design</h2>
+  <p>This platform demonstrates OWASP secure coding practices: server-side input validation, CSRF tokens on every state-changing request, a strict Content Security Policy with no inline scripts, hardened security headers and parameterized database queries. <a href="{{ url_for('main.about') }}">Read how it works →</a></p>
+</section>
+{% endblock %}

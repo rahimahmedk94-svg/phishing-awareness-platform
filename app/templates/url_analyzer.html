@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}URL Analyzer{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="eyebrow">Link inspection</p>
+  <h1>URL Analyzer</h1>
+  <p class="lead">Paste a link to check it for common phishing tricks. The analysis is done offline from the text of the URL — <strong>we never visit, download or open the link</strong>.</p>
+</div>
+
+<section class="card">
+  <form id="url-form" novalidate>
+    <label for="url-input">URL to analyse</label>
+    <div class="input-row">
+      <input id="url-input" name="url" type="text" maxlength="2048" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://example.com/login" required>
+      <button class="btn btn-primary" type="submit" id="url-submit">Analyze</button>
+    </div>
+    <p class="field-hint">Maximum 2048 characters. Try an example:</p>
+    <div class="chip-row" id="url-examples">
+      <button type="button" class="chip" data-url="http://paypa1.com/signin/verify">Look-alike domain</button>
+      <button type="button" class="chip" data-url="https://paypal.com.account-security.xyz/login">Brand in subdomain</button>
+      <button type="button" class="chip" data-url="http://203.0.113.50/bank/login.php">IP address host</button>
+      <button type="button" class="chip" data-url="https://bit.ly/3xYzAbC">URL shortener</button>
+      <button type="button" class="chip" data-url="https://google.com@evil.example/files/invoice.pdf.exe">@ trick + .exe</button>
+      <button type="button" class="chip" data-url="https://www.parcelswift.com/track?id=PS4815162342GB">Legitimate link</button>
+    </div>
+    <p class="form-error" id="url-error" role="alert" hidden></p>
+  </form>
+</section>
+
+<div id="url-loading" class="loading" role="status" hidden><span class="spinner" aria-hidden="true"></span> Analysing…</div>
+
+<section id="url-result" class="card result" hidden aria-live="polite" tabindex="-1">
+  <div class="result-head">
+    <div>
+      <h2>Analysis result</h2>
+      <p class="submitted">Submitted URL: <code id="r-url"></code></p>
+    </div>
+    <div class="risk-badge" id="r-risk"><span class="risk-level" id="r-level"></span><span class="risk-score" id="r-score"></span></div>
+  </div>
+  <p id="r-summary" class="summary"></p>
+
+  <h3>Breakdown</h3>
+  <dl class="kv-grid" id="r-components"></dl>
+
+  <h3>Detected indicators <span class="count" id="r-count"></span></h3>
+  <ul id="r-indicators" class="indicator-list"></ul>
+
+  <h3>Recommendations</h3>
+  <ul id="r-recs" class="rec-list"></ul>
+
+  <p class="disclaimer" id="r-disclaimer"></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/url_analyzer.js') }}"></script>{% endblock %}

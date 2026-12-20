@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Email Header Analyzer{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="eyebrow">Under the hood of an email</p>
+  <h1>Email Header Analyzer</h1>
+  <p class="lead">Paste the full headers of an email (in most mail apps: “Show original” or “View message source”). We explain each important field and highlight warning signs.</p>
+</div>
+
+<section class="card">
+  <form id="header-form" novalidate>
+    <label for="header-input">Email headers</label>
+    <textarea id="header-input" name="headers" rows="12" maxlength="20000" spellcheck="false" autocomplete="off"
+              placeholder="Received: from ...&#10;Authentication-Results: ...&#10;From: Sender Name &lt;sender@example.com&gt;&#10;Reply-To: ...&#10;Subject: ..." required></textarea>
+    <p class="field-hint">Maximum 20,000 characters. Only paste headers — not the message body or attachments.</p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" id="header-submit">Analyze headers</button>
+      <button class="btn btn-ghost" type="button" data-sample="phishing">Load phishing sample</button>
+      <button class="btn btn-ghost" type="button" data-sample="legitimate">Load legitimate sample</button>
+      <button class="btn btn-ghost" type="button" id="header-clear">Clear</button>
+    </div>
+    <p class="form-error" id="header-error" role="alert" hidden></p>
+  </form>
+</section>
+
+<div id="header-loading" class="loading" role="status" hidden><span class="spinner" aria-hidden="true"></span> Analysing…</div>
+
+<section id="header-result" class="card result" hidden aria-live="polite" tabindex="-1">
+  <div class="result-head">
+    <h2>Analysis result</h2>
+    <div class="risk-badge" id="h-risk"><span class="risk-level" id="h-level"></span><span class="risk-score" id="h-score"></span></div>
+  </div>
+  <p id="h-summary" class="summary"></p>
+  <p class="muted" id="h-parse-info"></p>
+
+  <h3>Sender fields</h3>
+  <dl class="kv-grid" id="h-fields"></dl>
+
+  <h3>Authentication</h3>
+  <div class="auth-grid" id="h-auth"></div>
+
+  <h3>Findings <span class="count" id="h-count"></span></h3>
+  <ul id="h-findings" class="indicator-list"></ul>
+
+  <h3>Delivery route (Received headers)</h3>
+  <p class="field-hint">Listed oldest first — the top hop is where the message entered the mail system.</p>
+  <ol id="h-route" class="route-list"></ol>
+
+  <p class="disclaimer" id="h-disclaimer"></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/header_analyzer.js') }}"></script>{% endblock %}

@@ -1,0 +1,350 @@
+"""Training scenarios for the phishing simulator.
+
+All organisations, people, domains and links below are FICTIONAL and exist only
+for education. Links are never rendered as clickable anchors in the UI.
+
+The answer key (`is_phishing`, `red_flags`, `explanation`, `highlights`) stays
+on the server. The public view sent to the browser before an answer is given
+strips those fields, so the correct answer cannot be read from the page source.
+"""
+
+SCENARIOS = [
+    {
+        "id": "fake-login-alert",
+        "channel": "email",
+        "category": "credential-harvesting",
+        "topic": "Fake login alert",
+        "sender_name": "Contoso 365 Security",
+        "sender_email": "security-noreply@contoso365-alerts.co",
+        "reply_to": None,
+        "to": "you@acmecorp.com",
+        "subject": "Unusual sign-in activity detected on your account",
+        "date": "Mon, 14 Dec 2026 02:47",
+        "body": [
+            "We detected a sign-in attempt to your Contoso 365 account from an unrecognized device.",
+            "Location: Minsk, Belarus   •   IP: 185.220.101.4   •   Device: Windows 10",
+            "If this wasn't you, your account may be compromised. Secure your account immediately by verifying your credentials below. Accounts not verified within 12 hours will be locked.",
+        ],
+        "links": [
+            {"text": "Secure my account", "href": "http://contoso365.verify-login-secure.xyz/auth?session=8f2a"}
+        ],
+        "attachments": [],
+        "is_phishing": True,
+        "highlights": ["sender", "link", "body"],
+        "red_flags": [
+            "Sender domain 'contoso365-alerts.co' is not Contoso's real domain (contoso365.com).",
+            "The button points to 'verify-login-secure.xyz' – the brand name only appears as a subdomain.",
+            "The link uses plain HTTP, not HTTPS.",
+            "Fear + deadline: 'will be locked' within 12 hours pushes you to act before thinking.",
+            "Real security alerts tell you to open the app or type the address yourself – they don't ask you to 'verify credentials' via a link.",
+        ],
+        "explanation": "This is a classic credential-harvesting email. The scary sign-in details are designed to make you panic, and the link leads to a look-alike login page that would capture your password.",
+    },
+    {
+        "id": "invoice-attachment",
+        "channel": "email",
+        "category": "malicious-attachment",
+        "topic": "Suspicious attachment",
+        "sender_name": "Accounts Payable – Brightline Supplies",
+        "sender_email": "billing@brightline-supp1ies.com",
+        "reply_to": None,
+        "to": "you@acmecorp.com",
+        "subject": "RE: Overdue Invoice #INV-88412 – FINAL NOTICE",
+        "date": "Tue, 15 Dec 2026 09:12",
+        "body": [
+            "Hello,",
+            "Please find attached the overdue invoice for services rendered. Payment was due 30 days ago and late fees will be applied today.",
+            "To view the invoice, open the attached file and click 'Enable Content' if prompted.",
+            "Regards, Accounts Team",
+        ],
+        "links": [],
+        "attachments": ["Invoice_INV-88412.pdf.exe"],
+        "is_phishing": True,
+        "highlights": ["sender", "attachment", "body", "subject"],
+        "red_flags": [
+            "The attachment 'Invoice_INV-88412.pdf.exe' has a double extension – it is really an .exe program, not a PDF.",
+            "'brightline-supp1ies.com' uses the number 1 in place of the letter l (a look-alike domain).",
+            "Asking you to 'Enable Content' is how malicious macros and malware get run.",
+            "'RE:' and 'FINAL NOTICE' fake an existing conversation and add pressure.",
+            "Generic greeting ('Hello') and no invoice details in the body.",
+        ],
+        "explanation": "Malware is often delivered as a fake invoice. Never open unexpected attachments; verify with the supplier using contact details you already have.",
+    },
+    {
+        "id": "bank-verification",
+        "channel": "email",
+        "category": "account-verification",
+        "topic": "Account verification",
+        "sender_name": "Northwind Bank",
+        "sender_email": "alerts@northwlnd-bank.com",
+        "reply_to": "verify.team.nwb@gmail.com",
+        "to": "customer@example.com",
+        "subject": "Action Required: Verify your account to avoid suspension",
+        "date": "Wed, 16 Dec 2026 07:30",
+        "body": [
+            "Dear Valued Customer,",
+            "Due to new security regulations, all customers must re-verify their identity. Your online banking access has been temporarily limited.",
+            "Please confirm your full card number, expiry date, CVV and online banking PIN using the secure form below within 24 hours to avoid permanent suspension.",
+        ],
+        "links": [
+            {"text": "Verify my account", "href": "http://northwlnd-bank.com/secure/verify.php"}
+        ],
+        "attachments": [],
+        "is_phishing": True,
+        "highlights": ["sender", "reply_to", "link", "body"],
+        "red_flags": [
+            "'northwlnd-bank.com' swaps the letter i for an l – a look-alike of northwindbank.com.",
+            "Replies go to a free Gmail address, not the bank.",
+            "Banks never ask for your full card number, CVV and PIN by email or web form.",
+            "Generic 'Dear Valued Customer' greeting instead of your name.",
+            "Threat of 'permanent suspension' within 24 hours.",
+        ],
+        "explanation": "Requests for your PIN or CVV are always fraudulent. If you're unsure, call the number printed on the back of your card.",
+    },
+    {
+        "id": "ceo-payment-request",
+        "channel": "email",
+        "category": "urgent-payment",
+        "topic": "Urgent payment request (CEO fraud)",
+        "sender_name": "Sarah Khan (CEO)",
+        "sender_email": "sarah.khan.acmecorp@gmail.com",
+        "reply_to": "s.khan-office@protonmail.example",
+        "to": "finance@acmecorp.com",
+        "subject": "Urgent and confidential",
+        "date": "Fri, 18 Dec 2026 16:55",
+        "body": [
+            "Are you at your desk? I need a favour handled quickly.",
+            "I'm in a board meeting and can't take calls. We need to pay a new vendor today to close an acquisition. Please wire USD 18,400 to the account below and keep this confidential until it's announced.",
+            "Beneficiary: Orion Trade Ltd  •  IBAN: GB29 XXXX 6016 1331 9268 19",
+            "Send me the transfer confirmation as soon as it's done.",
+        ],
+        "links": [],
+        "attachments": [],
+        "is_phishing": True,
+        "highlights": ["sender", "reply_to", "body", "subject"],
+        "red_flags": [
+            "The 'CEO' is writing from a personal Gmail address, not acmecorp.com.",
+            "Reply-To is a different address again, so your reply would go to the attacker.",
+            "Secrecy ('keep this confidential') and 'can't take calls' stop you from verifying.",
+            "Urgent wire transfer to a new beneficiary outside the normal approval process.",
+            "Sent late on a Friday, when people are rushed and fewer colleagues are around.",
+        ],
+        "explanation": "This is Business Email Compromise (BEC). Always verify payment requests through a second channel, such as a phone number from the staff directory, even if the request appears to come from a senior executive.",
+    },
+    {
+        "id": "parcel-fee-sms",
+        "channel": "sms",
+        "category": "delivery-scam",
+        "topic": "Delivery notification (SMS)",
+        "sender_name": "+44 7700 900612",
+        "sender_email": None,
+        "reply_to": None,
+        "to": "Your phone",
+        "subject": "Text message",
+        "date": "Thu, 17 Dec 2026 11:04",
+        "body": [
+            "ParcelSwift: Your package is on hold due to an unpaid customs fee of $1.99. Pay within 24h or it will be returned to sender:",
+        ],
+        "links": [{"text": "bit.ly/psw-fee-2948", "href": "https://bit.ly/psw-fee-2948"}],
+        "attachments": [],
+        "is_phishing": True,
+        "highlights": ["sender", "link", "body"],
+        "red_flags": [
+            "Sent from an ordinary mobile number, not ParcelSwift's registered sender ID.",
+            "A URL shortener (bit.ly) hides where the link really goes.",
+            "A tiny 'customs fee' is a common trick to collect your card details.",
+            "24-hour deadline and threat to return the parcel.",
+            "No tracking number or order details you could check.",
+        ],
+        "explanation": "'Smishing' (SMS phishing) often uses delivery fees. Check deliveries by typing the courier's website address yourself and entering a tracking number from your order confirmation.",
+    },
+    {
+        "id": "requested-password-reset",
+        "channel": "email",
+        "category": "password-reset",
+        "topic": "Password reset you requested",
+        "sender_name": "Contoso 365",
+        "sender_email": "no-reply@accounts.contoso365.com",
+        "reply_to": None,
+        "to": "you@acmecorp.com",
+        "subject": "Your password reset code",
+        "date": "Mon, 14 Dec 2026 10:21",
+        "body": [
+            "Hi Ayesha,",
+            "We received a request to reset the password for your Contoso 365 account (you@acmecorp.com). You requested this 2 minutes ago from the Contoso 365 sign-in page.",
+            "Use this link to choose a new password. It expires in 60 minutes.",
+            "If you didn't request a reset, you can ignore this email – your password won't change. Contoso will never ask you for your password by email.",
+        ],
+        "links": [
+            {"text": "Reset password", "href": "https://accounts.contoso365.com/reset?token=3c91e7"}
+        ],
+        "attachments": [],
+        "is_phishing": False,
+        "highlights": ["sender", "link"],
+        "red_flags": [],
+        "good_signs": [
+            "You initiated this reset yourself a moment ago – the email is expected.",
+            "Sender and link both use the real domain accounts.contoso365.com over HTTPS.",
+            "Addresses you by name and names the exact account.",
+            "No threat: it tells you it's safe to ignore if you didn't ask for it.",
+            "It never asks you to reply with your password.",
+        ],
+        "explanation": "This is legitimate. The key test is context: you just requested a reset, and the sender and link domains match the real service. An unexpected reset email deserves much more suspicion.",
+    },
+    {
+        "id": "it-helpdesk-impersonation",
+        "channel": "email",
+        "category": "impersonation",
+        "topic": "IT helpdesk impersonation",
+        "sender_name": "Acme IT Service Desk",
+        "sender_email": "it-support@acmecorp-helpdesk.net",
+        "reply_to": None,
+        "to": "you@acmecorp.com",
+        "subject": "Mailbox quota exceeded – action needed today",
+        "date": "Tue, 15 Dec 2026 13:40",
+        "body": [
+            "Dear Employee,",
+            "Your mailbox has exceeded its storage limit and you will stop receiving emails at 5:00 PM today.",
+            "To upgrade your mailbox, reply to this message with your network username and current password. Our technicians will apply the upgrade remotely.",
+            "Thank you, IT Service Desk",
+        ],
+        "links": [],
+        "attachments": [],
+        "is_phishing": True,
+        "highlights": ["sender", "body"],
+        "red_flags": [
+            "'acmecorp-helpdesk.net' is an external domain, not the company's acmecorp.com.",
+            "IT departments never need your password – they can reset accounts themselves.",
+            "Deadline of 5:00 PM today creates urgency.",
+            "Generic 'Dear Employee' instead of your name.",
+        ],
+        "explanation": "Attackers impersonate trusted internal teams. Never share your password with anyone, including IT; report the email using your organisation's phishing-report process.",
+    },
+    {
+        "id": "legit-delivery-update",
+        "channel": "email",
+        "category": "legitimate-delivery",
+        "topic": "Delivery notification",
+        "sender_name": "ParcelSwift",
+        "sender_email": "updates@parcelswift.com",
+        "reply_to": None,
+        "to": "you@example.com",
+        "subject": "Your order from Lumen Books is out for delivery",
+        "date": "Thu, 17 Dec 2026 08:15",
+        "body": [
+            "Hi Bilal,",
+            "Good news – your parcel from Lumen Books (order LB-55120) is out for delivery today between 12:00 and 16:00.",
+            "Tracking number: PS4815 1623 42GB",
+            "You don't need to do anything. If you're not home, the driver will leave a card with redelivery options.",
+        ],
+        "links": [
+            {"text": "Track your parcel", "href": "https://www.parcelswift.com/track?id=PS4815162342GB"}
+        ],
+        "attachments": [],
+        "is_phishing": False,
+        "highlights": ["sender", "link"],
+        "red_flags": [],
+        "good_signs": [
+            "Matches an order you actually placed (named retailer and order number).",
+            "Sender and tracking link use the courier's real domain with HTTPS.",
+            "No payment, login or personal details requested.",
+            "Calm tone – 'you don't need to do anything'.",
+        ],
+        "explanation": "This is legitimate. It contains specific, verifiable details and asks for nothing. Even so, the safest habit is to track parcels by typing the courier's site address yourself.",
+    },
+    {
+        "id": "legit-hr-benefits",
+        "channel": "email",
+        "category": "legitimate-internal",
+        "topic": "Internal HR announcement",
+        "sender_name": "Acme Corp HR",
+        "sender_email": "hr@acmecorp.com",
+        "reply_to": None,
+        "to": "all-staff@acmecorp.com",
+        "subject": "2027 benefits enrolment opens 4 January",
+        "date": "Fri, 11 Dec 2026 10:00",
+        "body": [
+            "Hello team,",
+            "Annual benefits enrolment for 2027 will open on 4 January and close on 22 January, as announced at last week's all-hands meeting.",
+            "You can review the plan options on the HR portal from any company laptop. No action is needed until enrolment opens.",
+            "Questions? Visit HR on the 3rd floor or call extension 2210.",
+        ],
+        "links": [{"text": "HR portal", "href": "https://hr.acmecorp.com/benefits/2027"}],
+        "attachments": [],
+        "is_phishing": False,
+        "highlights": ["sender", "link"],
+        "red_flags": [],
+        "good_signs": [
+            "Sent from the company's own domain (acmecorp.com) and links to hr.acmecorp.com over HTTPS.",
+            "Consistent with information already shared (the all-hands meeting).",
+            "Generous timeline – no urgency or threats.",
+            "Offers in-person and phone verification options.",
+        ],
+        "explanation": "This is legitimate. Internal announcements that match known events, use the correct domain and give plenty of time are typical of genuine communication.",
+    },
+    {
+        "id": "legit-bank-statement",
+        "channel": "email",
+        "category": "legitimate-bank",
+        "topic": "Bank statement notice",
+        "sender_name": "Northwind Bank",
+        "sender_email": "statements@northwindbank.com",
+        "reply_to": None,
+        "to": "customer@example.com",
+        "subject": "Your December statement is ready",
+        "date": "Tue, 1 Dec 2026 06:00",
+        "body": [
+            "Dear Hamza Ali,",
+            "Your statement for the account ending 4471 is now available.",
+            "To view it, open the Northwind Bank mobile app or sign in by typing northwindbank.com into your browser. For your security, this email contains no links.",
+            "Northwind Bank will never ask for your PIN, password or one-time codes by email, text or phone.",
+        ],
+        "links": [],
+        "attachments": [],
+        "is_phishing": False,
+        "highlights": ["sender", "body"],
+        "red_flags": [],
+        "good_signs": [
+            "Sender uses the bank's real domain northwindbank.com.",
+            "Personalised: your name and the last digits of your account.",
+            "Deliberately contains no links – it tells you to use the app or type the address.",
+            "Reminds you the bank will never ask for your PIN or codes.",
+        ],
+        "explanation": "This is legitimate. Good organisations reduce risk by not including links at all and reminding you how they will (and won't) contact you.",
+    },
+]
+
+SCENARIO_INDEX = {s["id"]: s for s in SCENARIOS}
+POINTS_PER_CORRECT = 10
+
+# Advice used by the scoring module when a learner misses a category.
+CATEGORY_ADVICE = {
+    "credential-harvesting": "Never sign in through links in security alerts. Open the app or type the official address yourself, and check the real domain of any login page.",
+    "malicious-attachment": "Treat unexpected attachments as dangerous – watch for double extensions like .pdf.exe and never click 'Enable Content' on documents from email.",
+    "account-verification": "No legitimate bank asks for your PIN, CVV or full card number. Contact the organisation using the number on your card or their official website.",
+    "urgent-payment": "Verify every unusual payment request through a second, trusted channel – even if it appears to come from a senior manager.",
+    "delivery-scam": "Be wary of delivery texts asking for small fees, and of shortened links. Track parcels directly on the courier's official website.",
+    "impersonation": "Check the sender's actual domain, not just the display name. Nobody – including IT – should ever ask for your password.",
+    "password-reset": "Not every security email is a scam. Expected messages with matching domains and HTTPS links can be trusted – use context to decide.",
+    "legitimate-delivery": "Specific, verifiable details and no requests for money or credentials are signs of a genuine notification. Avoid reporting everything as phishing.",
+    "legitimate-internal": "Genuine internal mail uses your company's real domain and matches known events. Learn your organisation's official domains.",
+    "legitimate-bank": "Messages that contain no links and tell you to use the official app are a good sign. Focus on what the message asks you to do.",
+}
+
+
+def public_view(scenario: dict) -> dict:
+    """Scenario data that is safe to send before the learner answers."""
+    keys = ("id", "channel", "topic", "sender_name", "sender_email", "reply_to", "to",
+            "subject", "date", "body", "links", "attachments")
+    return {k: scenario[k] for k in keys}
+
+
+def feedback_view(scenario: dict) -> dict:
+    """Full answer-key data, sent only after the learner has answered."""
+    return {
+        "is_phishing": scenario["is_phishing"],
+        "red_flags": scenario["red_flags"],
+        "good_signs": scenario.get("good_signs", []),
+        "explanation": scenario["explanation"],
+        "highlights": scenario["highlights"],
+    }

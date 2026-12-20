@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}About the Project{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="eyebrow">About</p>
+  <h1>About the Project</h1>
+  <p class="lead">PhishGuard Academy is a Phishing Awareness Training Platform built for the Internlytic Technologies Cyber Security &amp; Secure Coding internship (Track #05).</p>
+</div>
+
+<section class="resource-grid">
+  <article class="card">
+    <h2>Objective</h2>
+    <p>Strengthen human-layer security by teaching people to recognise phishing emails, malicious URLs and social engineering — while demonstrating OWASP secure coding practices in the application itself.</p>
+  </article>
+  <article class="card">
+    <h2>Architecture</h2>
+    <ul class="flag-list">
+      <li><strong>Backend:</strong> Python Flask — pages + JSON API, analysis and scoring logic.</li>
+      <li><strong>Frontend:</strong> HTML, CSS and vanilla JavaScript (no inline code, CSP-friendly).</li>
+      <li><strong>Database:</strong> SQLite with parameterized queries.</li>
+      <li><strong>Testing:</strong> pytest functional + security test suite, headless browser checks.</li>
+    </ul>
+  </article>
+  <article class="card wide">
+    <h2>Security controls implemented</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th scope="col">Control</th><th scope="col">How it is implemented</th></tr></thead>
+        <tbody>
+          <tr><td>Input validation</td><td>Every API field is type-, length- and format-checked on the server; malformed JSON, oversized bodies (&gt;32 KB) and control characters are rejected with safe 4xx messages.</td></tr>
+          <tr><td>XSS prevention</td><td>Jinja auto-escaping on server templates; all dynamic data in the browser is rendered with <code>textContent</code>, never <code>innerHTML</code>; strict CSP as a second layer.</td></tr>
+          <tr><td>CSRF protection</td><td>Per-session random token (synchronizer pattern) required in the <code>X-CSRF-Token</code> header on all POST requests, compared in constant time; Origin/Referer check; <code>SameSite=Strict</code> cookies.</td></tr>
+          <tr><td>Content Security Policy</td><td><code>default-src 'none'; script-src 'self'; style-src 'self'</code>, no <code>unsafe-inline</code>/<code>unsafe-eval</code>, <code>object-src 'none'</code>, <code>frame-ancestors 'none'</code>, <code>base-uri 'none'</code>.</td></tr>
+          <tr><td>Security headers</td><td>X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP, Cache-Control: no-store, HSTS over HTTPS.</td></tr>
+          <tr><td>SQL injection</td><td>All database access uses parameterized queries.</td></tr>
+          <tr><td>Session security</td><td>Signed, HttpOnly, SameSite=Strict cookies; Secure flag in production; secret key from environment variables.</td></tr>
+          <tr><td>Answer integrity</td><td>Correct answers stay on the server until you respond; scoring is computed server-side; each scenario can be answered once per attempt.</td></tr>
+          <tr><td>Safe analysis</td><td>The URL analyzer never visits links; the header parser never crashes on malformed input.</td></tr>
+          <tr><td>Abuse limits</td><td>Per-client rate limiting on POST APIs; only required HTTP methods are allowed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="card wide">
+    <h2>Ethics &amp; safety</h2>
+    <p>All scenarios use fictional organisations, people and domains. The platform never sends email, never collects real credentials, and never opens the links users submit for analysis. Heuristic results are educational and cannot guarantee that a link or message is safe.</p>
+  </article>
+</section>
+{% endblock %}

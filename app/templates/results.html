@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="eyebrow">Performance summary</p>
+  <h1>Quiz Results</h1>
+</div>
+
+<section id="no-results" class="card" hidden>
+  <h2>No completed attempt yet</h2>
+  <p>Finish all 10 scenarios in the simulator to see your results here.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.simulator') }}">Go to the simulator</a>
+</section>
+
+<div id="results-loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Loading results…</div>
+
+<section id="results" hidden>
+  <div class="results-hero card">
+    <div class="score-ring" id="score-ring" aria-hidden="true"><span id="res-percent">0%</span></div>
+    <div>
+      <p class="eyebrow" id="res-name"></p>
+      <h2 id="res-category" class="category"></h2>
+      <p id="res-message"></p>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="card stat"><span class="stat-label">Points</span><span class="stat-value" id="res-points"></span></div>
+    <div class="card stat"><span class="stat-label">Correct</span><span class="stat-value" id="res-correct"></span></div>
+    <div class="card stat"><span class="stat-label">Incorrect</span><span class="stat-value" id="res-incorrect"></span></div>
+    <div class="card stat"><span class="stat-label">Accuracy</span><span class="stat-value" id="res-accuracy"></span></div>
+  </div>
+
+  <section class="card">
+    <h2>Scenarios you missed</h2>
+    <ul id="res-missed" class="missed-list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Recommendations</h2>
+    <ul id="res-recs" class="rec-list"></ul>
+  </section>
+
+  <section class="card scale">
+    <h2>Rating scale</h2>
+    <ul class="scale-list">
+      <li><strong>Excellent</strong> 90–100%</li>
+      <li><strong>Good</strong> 75–89%</li>
+      <li><strong>Average</strong> 50–74%</li>
+      <li><strong>Needs Improvement</strong> below 50%</li>
+    </ul>
+  </section>
+
+  <div class="form-actions">
+    <a class="btn btn-primary" href="{{ url_for('main.simulator') }}?new=1">Retake simulator</a>
+    <a class="btn btn-ghost" href="{{ url_for('main.resources') }}">Study the red flags</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/results.js') }}"></script>{% endblock %}
